@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="id" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SORAMIE  
+  Mie Sehat Masa Kini</title>
+<meta name="description" content="Mie sorgum sehat: Tinggi Protein, Tinggi Serat, Low GI. Mulai Rp3.000/porsi.">
+<style>
+  :root{
+    --green:#19A974; --gold:#C9A227; --white:#FFFFFF; --gray:#F5F7FA; --text:#1F2937; --muted:#6B7280;
+    --bg:var(--gray); --card:#fff; --ring:#94D1BE; --border:#e5e7eb;
+    --r:16px; --sh:0 10px 24px rgba(0,0,0,.06);
+  }
+  [data-theme="dark"]{
+    --bg:#0C1116; --card:#111827; --text:#E5E7EB; --muted:#9CA3AF; --border:#1F2937; --sh:0 8px 20px rgba(0,0,0,.4);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Inter,Helvetica,Arial,sans-serif}
+  img{max-width:100%;display:block}
+  .container{max-width:1100px;margin:0 auto;padding:0 16px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 14px;border-radius:12px;border:1px solid transparent;cursor:pointer;font-weight:700;box-shadow:var(--sh);text-decoration:none}
+  .btn:focus{outline:3px solid var(--ring);outline-offset:2px}
+  .btn-primary{background:var(--green);color:#fff}
+  .btn-secondary{background:var(--card);color:var(--text);border-color:var(--border)}
+  .btn-ghost{background:transparent;color:var(--text);border-color:var(--border)}
+  .badge{display:inline-block;background:#ECFDF5;color:#065F46;border-radius:999px;padding:4px 10px;font-size:12px;margin-right:6px}
+  [data-theme="dark"] .badge{background:#063F33;color:#A7F3D0}
+  .card{background:var(--card);border-radius:var(--r);padding:16px;box-shadow:var(--sh);border:1px solid var(--border)}
+  .grid{display:grid;gap:16px}
+  .grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  @media (max-width:900px){.grid-3{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:640px){.grid-2,.grid-3{grid-template-columns:1fr}}
+  header{position:sticky;top:0;background:var(--card);border-bottom:1px solid var(--border);box-shadow:var(--sh);z-index:50}
+  header .inner{height:64px;display:flex;align-items:center;justify-content:space-between}
+  a.logo{font-weight:900;text-decoration:none;color:#2b2b2b;letter-spacing:.3px}
+  nav.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  nav.controls a{color:var(--text);text-decoration:none;font-size:14px;margin-right:6px}
+  .hero{padding:24px 0}
+  .hero h1{font-size:clamp(26px,5vw,42px);margin:0 0 8px}
+  .muted{color:var(--muted)}
+  .image{width:100%;height:260px;border-radius:var(--r);overflow:hidden;position:relative}
+  .image img{width:100%;height:100%;object-fit:cover;display:block}
+  .image svg{position:absolute;inset:0;width:100%;height:100%;display:none}
+  .product .thumb{height:170px;border-radius:12px;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);overflow:hidden;background:#fff}
+  .thumb img{width:100%;height:100%;object-fit:cover}
+  .price{font-weight:800}
+  section{margin:24px 0}
+  section h2{margin:0 0 12px;font-size:22px}
+  footer{background:var(--card);border-top:1px solid var(--border);margin-top:36px}
+  footer .inner{padding:18px 0;font-size:12px;color:var(--muted)}
+  .pill{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border:1px solid var(--border);border-radius:999px;background:var(--card);font-size:14px}
+  .input, select{padding:10px 12px;border:1px solid var(--border);border-radius:12px;background:var(--card);color:var(--text)}
+  .controls-bar{display:flex;gap:8px;flex-wrap:wrap}
+  /* Drawer cart */
+  .drawer{position:fixed;right:0;top:0;width:360px;max-width:100%;height:100%;background:var(--card);border-left:1px solid var(--border);box-shadow:var(--sh);transform:translateX(100%);transition:transform .25s ease;display:flex;flex-direction:column;z-index:60}
+  .drawer.open{transform:translateX(0)}
+  .drawer header{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--border)}
+  .drawer .content{padding:12px;overflow:auto;flex:1}
+  .drawer .footer{padding:12px;border-top:1px solid var(--border)}
+  .row{display:flex;align-items:center;justify-content:space-between}
+  .qty{display:inline-flex;gap:8px;align-items:center}
+  .qty button{width:28px;height:28px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--text);cursor:pointer}
+  /* Modal */
+  .modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;z-index:70}
+  .modal.open{display:flex}
+  .modal .box{background:var(--card);border:1px solid var(--border);border-radius:16px;max-width:680px;width:92%;padding:16px;box-shadow:var(--sh)}
+  /* Toast */
+  .toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--card);border:1px solid var(--border);padding:10px 14px;border-radius:12px;box-shadow:var(--sh);display:none;z-index:90}
+  .toast.show{display:block;animation:fade .2s ease}
+  @keyframes fade{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
+</style>
+</head>
+<body>
+  <!-- Header -->
+  <header aria-label="Navigasi utama">
+    <div class="container inner">
+      <a class="logo" href="#top" aria-label="SORAMIE Beranda">SORAMIE</a>
+      <nav class="controls">
+        <div class="controls-bar">
+          <a href="#produk">Produk</a>
+          <a href="#gizi">Gizi</a>
+          <a href="#komunitas">Komunitas</a>
+          <a href="#faq">FAQ</a>
+        </div>
+        <button id="theme" class="btn btn-ghost" aria-label="Toggle tema">🌓</button>
+        <button id="btnCartOpen" class="btn btn-secondary">Keranjang (<span id="cartCount">0</span>)</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero (pakai images/img 4.jpg; ada fallback SVG kalau file belum ada) -->
+  <section id="top" class="hero container grid grid-2">
+    <div class="card image" role="img" aria-label="Hero SORAMIE">
+      <img id="heroImg" src="images/img 4.jpg" alt="SORAMIE Hero" onerror="this.style.display='none';document.getElementById('heroSvg').style.display='block';">
+      <svg id="heroSvg" viewBox="0 0 600 260" preserveAspectRatio="xMidYMid slice">
+        <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0%" stop-color="#FFF2CC"/><stop offset="100%" stop-color="#FFE5A3"/></linearGradient></defs>
+        <rect width="600" height="260" fill="url(#g)"/>
+        <g fill="none" stroke="#C89D4F" stroke-width="6" opacity=".8">
+          <path d="M0,100 C80,60 120,140 200,100 S320,140 400,100 S520,140 600,100"/>
+          <path d="M0,160 C80,120 120,200 200,160 S320,200 400,160 S520,200 600,160"/>
+        </g>
+        <circle cx="460" cy="170" r="50" fill="#E8D3A0" stroke="#C9A227" stroke-width="6"/>
+      </svg>
+    </div>
+    <div>
+      <h1>SORAMIE – Mie Sehat Masa Kini</h1>
+      <p class="muted">Tinggi Protein • Tinggi Serat • sehat • Rp3.000/porsi</p>
+      <div style="margin:10px 0">
+        <span class="badge">halal</span><span class="badge">gluten free</span><span class="badge">low gi</span>
+      </div>
+      <div class="controls-bar" style="margin-top:12px">
+        <a href="#produk" class="btn btn-primary">Beli Sekarang</a>
+        <a href="#gizi" class="btn btn-secondary">Lihat Gizi</a>
+        <span class="pill">⭐ 5.0/5</span>
+        <span class="pill">Refund 100% kemasan rusak</span>
+        <span class="pill">Buy 1 Donate 1</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Nilai Utama -->
+  <section class="container grid grid-3" aria-label="Keunggulan SORAMIE">
+    <div class="card"><strong>Sehat</strong><br><span class="muted">Tinggi protein & serat, lebih kenyang.</span></div>
+    <div class="card"><strong>Ekonomis</strong><br><span class="muted">Mulai Rp3.000/porsi.</span></div>
+    <div class="card"><strong>Lokal</strong><br><span class="muted">Sorgum dari petani Indonesia.</span></div>
+  </section>
+
+  <!-- Kontrol Katalog -->
+  <section class="container">
+    <h2>Produk</h2>
+    <div class="card controls-bar" role="region" aria-label="Kontrol katalog">
+      <input id="q" class="input" placeholder="Cari varian atau label gizi…">
+      <select id="filter" aria-label="Filter badge">
+        <option value="">Semua</option><option value="low gi">Low GI</option><option value="halal">Halal</option><option value="gluten free">Gluten free</option><option value="promo">Promo</option>
+      </select>
+      <select id="sort" aria-label="Urutkan">
+        <option value="">Urutkan</option><option value="price_asc">Harga termurah</option><option value="price_desc">Harga termahal</option><option value="best">Terlaris</option>
+      </select>
+      <button id="reset" class="btn btn-ghost">Reset</button>
+    </div>
+    <div class="grid grid-3" id="grid" style="margin-top:12px"></div>
+  </section>
+
+  <!-- Ringkasan Gizi -->
+  <section id="gizi" class="container grid grid-3" aria-label="Ringkasan Gizi">
+    <div class="card"><div class="muted">Protein</div><div style="font-size:20px;font-weight:800">10–11 g</div></div>
+    <div class="card"><div class="muted">Serat</div><div style="font-size:20px;font-weight:800">6 g</div></div>
+    <div class="card"><div class="muted">Kalori</div><div style="font-size:20px;font-weight:800">320–330 kkal</div></div>
+  </section>
+
+  <!-- Komunitas -->
+  <section id="komunitas" class="container">
+    <h2>Komunitas & Testimoni</h2>
+    <div class="card">“Enak & ringan cocok diet!” ⭐️⭐️⭐️⭐️⭐️</div>
+  </section>
+
+  <!-- Newsletter & Kontak -->
+  <section id="kontak" class="container">
+    <h2>Newsletter & Kontak</h2>
+    <div class="card controls-bar">
+      <input id="email" class="input" placeholder="Email kamu">
+      <button class="btn btn-primary" id="btnNews">Dapatkan Diskon 10%</button>
+      <a class="btn btn-secondary" id="waContact" href="#" target="_blank" rel="noopener">Chat WhatsApp</a>
+    </div>
+    <p class="muted" style="font-size:12px;margin-top:8px">Dengan menekan tombol, kamu setuju dengan kebijakan privasi kami.</p>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container inner">© <span id="year"></span> SORAMIE • Kebijakan • Alamat • IG: @soramie</div>
+  </footer>
+
+  <!-- Drawer Cart -->
+  <aside id="drawer" class="drawer" aria-hidden="true" aria-label="Keranjang">
+    <header>
+      <strong>Keranjang</strong>
+      <button id="btnCartClose" class="btn btn-ghost" style="padding:6px 10px">Tutup</button>
+    </header>
+    <div class="content" id="cartList"></div>
+    <div class="footer">
+      <div class="row"><span class="muted">Subtotal</span><strong id="sub">Rp0</strong></div>
+      <div class="row"><span class="muted">Total</span><strong id="tot">Rp0</strong></div>
+      <button id="btnCheckout" class="btn btn-primary" style="margin-top:8px;width:100%">Checkout via WhatsApp</button>
+    </div>
+  </aside>
+
+  <!-- Modal Quick View -->
+  <div id="modal" class="modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="box">
+      <div class="row"><strong id="mTitle">Detail Produk</strong><button id="mClose" class="btn btn-ghost">Tutup</button></div>
+      <div class="grid grid-2" style="margin-top:10px">
+        <div id="mThumb" class="card" style="height:220px;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:12px"></div>
+        <div>
+          <div id="mBadges" style="margin:6px 0"></div>
+          <div id="mPrice" class="price"></div>
+          <div class="muted" style="margin-top:8px" id="mMeta"></div>
+          <div class="controls-bar" style="margin-top:10px">
+            <button id="mAdd" class="btn btn-primary">Tambah ke Keranjang</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ====== KONFIGURASI ====== */
+const PHONE = "6282237345334"; // ganti nomor WA
+
+/* ====== DATA PRODUK (pakai file: images/img 1.jpg, img 2.jpg, img 3.jpg) ====== */
+const DEFAULTS = [
+  { id:"p1", slug:"soramie-original", name:"SORAMIE Original", price:3000, sold:980,
+    badges:["low_gi","halal"], color:"#FFE8B0", img:"images/img 1.jpg",
+    nutrition:{protein:10,fiber:6,calories:320} },
+
+  { id:"p2", slug:"soramie-pedas", name:"SORAMIE Pedas", price:3500, sold:1200,
+    badges:["low_gi","halal","promo"], color:"#FFC1A8", img:"images/img 2.jpg",
+    nutrition:{protein:11,fiber:6,calories:325} },
+
+  { id:"p3", slug:"soramie-ayam", name:"SORAMIE Ayam Bakar", price:3500, sold:860,
+    badges:["halal"], color:"#FFDDB3", img:"images/img 3.jpg",
+    nutrition:{protein:11,fiber:6,calories:330} }
+];
+
+/* ====== UTIL ====== */
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const fIDR = n => new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(n);
+const toast = (msg)=>{ const t=$("#toast"); t.textContent=msg; t.classList.add("show"); setTimeout(()=>t.classList.remove("show"),1600); };
+const setTheme = t => { document.documentElement.setAttribute("data-theme", t); localStorage.setItem("theme", t); };
+const th = localStorage.getItem("theme"); if(th) setTheme(th);
+
+/* ====== STATE LISTING ====== */
+const state = { q:"", filter:"", sort:"", view:[...DEFAULTS] };
+const grid = $("#grid");
+
+function imgTagFor(p, h=170){
+  const src = p.img; // pakai gambar hardcode
+  if(src) return `<div class="thumb"><img src="${src}" alt="${p.name}"></div>`;
+  return `<div class="thumb" style="background:${p.color};height:${h}px"><span style="font-weight:800">${p.name}</span></div>`;
+}
+function cardTemplate(p){
+  return `<article class="card product">
+    ${imgTagFor(p)}
+    <h3 style="margin:10px 0 2px">${p.name}</h3>
+    <div class="muted" style="font-size:14px">${p.badges.map(b=>`<span class="badge">${b.replace('_',' ')}</span>`).join(' ')}</div>
+    <div class="price" style="margin-top:6px">${fIDR(p.price)}</div>
+    <div class="controls-bar" style="margin-top:8px">
+      <button class="btn btn-primary" data-add="${p.id}">Tambah</button>
+      <button class="btn btn-secondary" data-view="${p.id}">Quick View</button>
+    </div>
+  </article>`;
+}
+function applyFilter(){
+  const q = state.q.toLowerCase();
+  let arr = DEFAULTS.filter(p=>{
+    const hay = (p.name+" "+p.badges.join(" ")).toLowerCase();
+    const okQ = !q || hay.includes(q);
+    const okF = !state.filter || p.badges.includes(state.filter);
+    return okQ && okF;
+  });
+  if(state.sort==="price_asc") arr.sort((a,b)=>a.price-b.price);
+  if(state.sort==="price_desc") arr.sort((a,b)=>b.price-a.price);
+  if(state.sort==="best") arr.sort((a,b)=>b.sold-a.sold);
+  state.view = arr;
+}
+function renderGrid(){
+  applyFilter();
+  grid.innerHTML = state.view.map(cardTemplate).join('') || `<div class="muted">Produk tidak ditemukan.</div>`;
+}
+
+/* ====== HANDLERS KATALOG ====== */
+$("#q").oninput = (e)=>{ state.q = e.target.value; renderGrid(); };
+$("#filter").onchange = (e)=>{ state.filter = e.target.value; renderGrid(); };
+$("#sort").onchange = (e)=>{ state.sort = e.target.value; renderGrid(); };
+$("#reset").onclick = ()=>{ $("#q").value=""; $("#filter").value=""; $("#sort").value=""; state.q=""; state.filter=""; state.sort=""; renderGrid(); };
+
+/* ====== THEME ====== */
+$("#theme").onclick = ()=> setTheme(document.documentElement.getAttribute("data-theme")==="light"?"dark":"light");
+
+/* ====== CART SEDERHANA ====== */
+const cart = new Map(JSON.parse(localStorage.getItem("cart")||"[]")); // id -> qty
+function saveCart(){ localStorage.setItem("cart", JSON.stringify([...cart.entries()])); }
+const drawer = $("#drawer"), cartList = $("#cartList"), cartCount=$("#cartCount"), sub=$("#sub"), tot=$("#tot");
+function openCart(){ drawer.classList.add("open"); drawer.setAttribute("aria-hidden","false"); }
+function closeCart(){ drawer.classList.remove("open"); drawer.setAttribute("aria-hidden","true"); }
+$("#btnCartOpen").onclick=openCart; $("#btnCartClose").onclick=closeCart;
+
+function calcTotals(){
+  let subtotal=0,count=0;
+  cart.forEach((qty,id)=>{ const p = DEFAULTS.find(x=>x.id===id); if(p){ subtotal += p.price*qty; count+=qty; }});
+  sub.textContent = fIDR(subtotal); tot.textContent = fIDR(subtotal);
+  cartCount.textContent = count;
+  return { subtotal, count };
+}
+function renderCart(){
+  cartList.innerHTML = [...cart.entries()].map(([id,qty])=>{
+    const p = DEFAULTS.find(x=>x.id===id);
+    const img = p.img ? `<img src="${p.img}" alt="${p.name}" style="width:56px;height:56px;object-fit:cover;border-radius:8px;border:1px solid var(--border)">`
+                      : `<div style="width:56px;height:56px;border-radius:8px;background:${p.color};display:flex;align-items:center;justify-content:center;border:1px solid var(--border)"></div>`;
+    return `<div class="card" style="margin-bottom:8px;display:flex;gap:10px;align-items:center">
+      ${img}
+      <div style="flex:1"><strong>${p.name}</strong><br><span class="muted">${fIDR(p.price)} / pcs</span></div>
+      <div class="qty">
+        <button data-minus="${id}">−</button>
+        <span>${qty}</span>
+        <button data-plus="${id}">+</button>
+      </div>
+    </div>`;
+  }).join('') || `<div class="muted">Keranjang masih kosong.</div>`;
+  calcTotals();
+}
+function addToCart(p){ cart.set(p.id, (cart.get(p.id)||0)+1); saveCart(); renderCart(); toast("Ditambahkan ke keranjang"); }
+function updateQty(id, d){ const q=(cart.get(id)||0)+d; if(q<=0) cart.delete(id); else cart.set(id,q); saveCart(); renderCart(); }
+
+/* ====== QUICK VIEW ====== */
+const modal = $("#modal");
+const mTitle=$("#mTitle"), mBadges=$("#mBadges"), mPrice=$("#mPrice"), mThumb=$("#mThumb"), mMeta=$("#mMeta"), mAdd=$("#mAdd");
+let currentProduct = null;
+function openModal(p){
+  currentProduct = p;
+  const src = p.img;
+  mTitle.textContent = p.name;
+  mThumb.innerHTML = src
+    ? `<img src="${src}" alt="${p.name}" style="max-width:100%;max-height:100%;object-fit:cover;border-radius:12px">`
+    : `<div style="background:${p.color};width:100%;height:100%;border-radius:12px;display:flex;align-items:center;justify-content:center"><strong>${p.name}</strong></div>`;
+  mBadges.innerHTML = p.badges.map(b=>`<span class="badge">${b.replace('_',' ')}</span>`).join(' ');
+  mPrice.textContent = fIDR(p.price);
+  mMeta.textContent = `Protein ${p.nutrition.protein}g • Serat ${p.nutrition.fiber}g • ${p.nutrition.calories} kkal`;
+  modal.classList.add("open"); modal.setAttribute("aria-hidden","false"); mAdd.focus();
+}
+function closeModal(){ modal.classList.remove("open"); modal.setAttribute("aria-hidden","true"); }
+$("#mClose").onclick = closeModal;
+modal.addEventListener("click", (e)=>{ if(e.target===modal) closeModal(); });
+
+/* ====== GLOBAL CLICKS ====== */
+document.addEventListener("click",(e)=>{
+  const add = e.target.closest("[data-add]"); if(add){ const p = DEFAULTS.find(x=>x.id===add.dataset.add); addToCart(p); }
+  const view = e.target.closest("[data-view]"); if(view){ const p = DEFAULTS.find(x=>x.id===view.dataset.view); openModal(p); }
+  const plus = e.target.closest("[data-plus]"); if(plus){ updateQty(plus.dataset.plus, +1); }
+  const minus = e.target.closest("[data-minus]"); if(minus){ updateQty(minus.dataset.minus, -1); }
+});
+
+/* ====== CHECKOUT WA ====== */
+function buildWAText(){
+  if(!cart.size) return "Halo SORAMIE, saya ingin memesan.";
+  const lines = [...cart.entries()].map(([id,qty])=>{
+    const p = DEFAULTS.find(x=>x.id===id); return `- ${p.name} x${qty} (${fIDR(p.price*qty)})`;
+  }).join("%0A");
+  return `Halo SORAMIE,%0A%0APesanan:%0A${lines}%0A%0ATotal: ${$("#tot").textContent}%0AAlamat: ...`;
+}
+$("#btnCheckout").onclick = ()=>{
+  if(!cart.size){ toast("Keranjang kosong"); return; }
+  window.open(`https://wa.me/${PHONE}?text=${buildWAText()}`, "_blank");
+};
+
+/* ====== NEWSLETTER & KONTAK ====== */
+$("#btnNews").onclick = ()=>{
+  const email = ($("#email").value||"").trim();
+  if(!/^\S+@\S+\.\S+$/.test(email)) return toast("Masukkan email valid ya 🙂");
+  localStorage.setItem("news_email", email);
+  $("#email").value=""; toast("Terima kasih! (demo)");
+};
+$("#waContact").href = `https://wa.me/${PHONE}?text=Halo%20SORAMIE%2C%20saya%20butuh%20bantuan`;
+
+/* ====== INIT ====== */
+function renderAll(){ renderGrid(); renderCart(); }
+renderAll();
+$("#year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
